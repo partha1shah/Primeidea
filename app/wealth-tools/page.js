@@ -1,6 +1,7 @@
 import BannerSection from "@/components/bannerSection";
 import Footer from "@/components/footer";
 import WealthToolsContent from "@/components/wealthTools/wealthToolsContent";
+import WealthToolsSeoCatalog from "@/components/wealthTools/WealthToolsSeoCatalog";
 import ScopeBreadcrumbs from "@/components/scope/ScopeBreadcrumbs";
 import ScopeDisclaimerBar from "@/components/scope/ScopeDisclaimerBar";
 import ScopeFaqsSection from "@/components/scope/ScopeFaqsSection";
@@ -11,7 +12,6 @@ import ScopePageJsonLd, {
 } from "@/components/scope/ScopePageJsonLd";
 import {
   CalculatorIcon,
-  CheckBadgeIcon,
   LightBulbIcon,
 } from "@heroicons/react/24/outline";
 import { Suspense } from "react";
@@ -153,9 +153,22 @@ export default function WealthToolsPage() {
 
       <ScopeBreadcrumbs items={[{ label: "Wealth Tools" }]} />
 
-      <Suspense fallback={<div className="py-20 text-center text-[#6B7C8A]">Loading wealth tools…</div>}>
+      <Suspense
+        fallback={
+          <div className="py-16 text-center text-[#6B7C8A]">
+            <p className="m-0">Loading interactive calculators…</p>
+            <p className="mt-2 text-sm m-0">
+              Calculator guides for SIP, retirement corpus, FIRE, and other tools
+              appear below once this section loads.
+            </p>
+          </div>
+        }
+      >
         <WealthToolsContent />
       </Suspense>
+
+      {/* Server-rendered guides after calculators; still in HTML for crawlers */}
+      <WealthToolsSeoCatalog />
 
       <ScopeFaqsSection
         title="Wealth Tools — Frequently Asked Questions"
