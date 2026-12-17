@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Header from "../header";
 import FadeUpAnimation from "@/animations/FadeUpAnimation";
 import FadeUpOneByOneAnimation from "@/animations/FadeUpOneByOneAnimation";
 
@@ -49,7 +48,6 @@ const BannerSection = () => {
             </div> */}
           </div>
         </div>
-        <Header />
         <div className="bg-[#293C7D]/95 py-10 absolute bottom-0 w-full">
           <div className="mx-auto 2xl:max-w-[1340px] xl:max-w-[1170px] lg:max-w-[1004px] px-4">
             <div className="flex justify-between">

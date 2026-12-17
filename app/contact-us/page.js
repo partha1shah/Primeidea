@@ -1,6 +1,5 @@
 import ContactForm from "@/components/contact/contactForm";
 import Footer from "@/components/footer";
-import Header from "@/components/header";
 import ScopePageJsonLd, {
   buildBreadcrumbJsonLd,
 } from "@/components/scope/ScopePageJsonLd";
@@ -111,7 +110,6 @@ const ContactUs = () => {
       <ScopePageJsonLd
         data={[contactPageSchema, localBusinessSchema, breadcrumbSchema]}
       />
-      <Header />
       <div className="bg-[#f2f3f4] pt-24 py-12">
         <div className="2xl:max-w-[1340px] xl:max-w-[1170px] lg:max-w-[1004px] mx-auto px-4">
           <section className="mt-12">

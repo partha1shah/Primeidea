@@ -1,7 +1,6 @@
 'use client';
 import Image from "next/image";
 import Link from "next/link";
-import Header from "../header";
 import FadeUpAnimation from "@/animations/FadeUpAnimation";
 import FadeUpAnimationDelay from "@/animations/FadeUpAnimationDelay";
 import ContactFormModal from "../ContactFormModal";
@@ -175,7 +174,6 @@ const BannerSection = (props) => {
             )}
           </div>
         </div>
-        <Header />
         {hasSubSection && (
         <div className="bg-[#293C7D] py-10 relative w-full overflow-y-auto">
           <div className="mx-auto 2xl:max-w-[1340px] xl:max-w-[1170px] lg:max-w-[1004px] px-4 min-w-[590px]">

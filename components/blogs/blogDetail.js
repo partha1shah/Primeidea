@@ -1,7 +1,6 @@
 'use client';
 import Image from "next/image";
 import Link from "next/link";
-import Header from "../header";
 import moment from "moment";
 import Footer from "../footer";
 import GetStarted from "../financialPlanning&Investment/getStarted";
@@ -66,7 +65,6 @@ const BlogDetail = (props) => {
 
     return (
         <>
-        <Header />
         <section className="pt-[120px]">
             <div className="2xl:max-w-[1320px] xl:max-w-[1170px] lg:max-w-[1004px] mx-auto px-4">
                 <ul className="flex flex-wrap mb-6">

@@ -3,7 +3,6 @@
 import { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import Header from "@/components/header";
 import Footer from "@/components/footer";
 import {
   CheckCircleIcon,
@@ -44,7 +43,6 @@ function ThankYouInner() {
 
   return (
     <div className="bg-[#F6FDFF] min-h-screen">
-      <Header />
       <div className="pt-28 md:pt-32 pb-16 md:pb-20">
         <div className="mx-auto max-w-[720px] px-4">
           <div className="relative overflow-hidden rounded-[28px] border border-[#D0E0EC] bg-white p-6 md:p-10 shadow-[0_24px_60px_-40px_rgba(41,60,125,0.45)] text-center">

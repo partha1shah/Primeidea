@@ -242,13 +242,13 @@ function DropdownPanel({ open, widthClass, children, align = "center" }) {
         ? "right-0"
         : "left-1/2 -translate-x-1/2";
 
+  // Unmount when closed so menu copy is not mixed into page body text for bots
+  if (!open) return null;
+
   return (
     <div
-      className={`absolute ${alignClass} top-full z-[120] ${widthClass} pt-3 transition-all duration-200 ${
-        open
-          ? "visible translate-y-0 opacity-100"
-          : "invisible pointer-events-none -translate-y-1.5 opacity-0"
-      }`}
+      className={`absolute ${alignClass} top-full z-[120] ${widthClass} pt-3`}
+      role="region"
     >
       {/* Invisible hover bridge so the cursor can leave the trigger without closing */}
       <div className="absolute inset-x-0 top-0 h-3" aria-hidden="true" />
@@ -774,76 +774,76 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Services mega-menu: full width of header bar, never overflows outside */}
-        <div
-          className={`absolute inset-x-0 top-full z-[120] hidden pt-3 transition-all duration-200 xl:block ${
-            isServicesOpen
-              ? "visible translate-y-0 opacity-100"
-              : "invisible pointer-events-none -translate-y-1.5 opacity-0"
-          }`}
-          onMouseEnter={() => {
-            setIsServicesOpen(true);
-            setIsAboutOpen(false);
-            setIsInsightsOpen(false);
-            setIsWealthToolsOpen(false);
-          }}
-          onMouseLeave={() => setIsServicesOpen(false)}
-        >
-          <div className="absolute inset-x-0 top-0 h-3" aria-hidden="true" />
-          <div className="overflow-hidden rounded-2xl border border-[#E3ECF5] bg-white shadow-[0_28px_55px_-22px_rgba(35,45,99,0.55)] ring-1 ring-black/[0.03]">
-            <div className="grid grid-cols-[1fr_1fr_1fr_0.85fr]">
-              {serviceGroups.map((group) => (
-                <div key={group.heading} className="border-r border-[#EEF3F9] p-4 xl:p-5">
-                  <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#479AD2]">
-                    {group.heading}
-                  </p>
-                  <ul className="space-y-0.5">
-                    {group.items.map((item) => (
-                      <li key={item.name}>
-                        <Link
-                          href={item.href}
-                          className="group/item block rounded-xl px-3 py-2 transition-colors hover:bg-[#F2F8FF]"
-                          onClick={closeDesktopMenus}
-                        >
-                          <span className="flex items-center gap-1.5 text-[13px] font-semibold text-[#293C7D]">
-                            {item.name}
-                            <span
-                              aria-hidden="true"
-                              className="translate-x-0 text-[#FFC300] opacity-0 transition-all duration-200 group-hover/item:translate-x-1 group-hover/item:opacity-100"
-                            >
-                              →
+        {/* Services mega-menu: mount only while open so copy is not in body text for bots */}
+        {isServicesOpen ? (
+          <div
+            className="absolute inset-x-0 top-full z-[120] hidden pt-3 xl:block"
+            role="region"
+            aria-label="Services"
+            onMouseEnter={() => {
+              setIsServicesOpen(true);
+              setIsAboutOpen(false);
+              setIsInsightsOpen(false);
+              setIsWealthToolsOpen(false);
+            }}
+            onMouseLeave={() => setIsServicesOpen(false)}
+          >
+            <div className="absolute inset-x-0 top-0 h-3" aria-hidden="true" />
+            <div className="overflow-hidden rounded-2xl border border-[#E3ECF5] bg-white shadow-[0_28px_55px_-22px_rgba(35,45,99,0.55)] ring-1 ring-black/[0.03]">
+              <div className="grid grid-cols-[1fr_1fr_1fr_0.85fr]">
+                {serviceGroups.map((group) => (
+                  <div key={group.heading} className="border-r border-[#EEF3F9] p-4 xl:p-5">
+                    <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#479AD2]">
+                      {group.heading}
+                    </p>
+                    <ul className="space-y-0.5">
+                      {group.items.map((item) => (
+                        <li key={item.name}>
+                          <Link
+                            href={item.href}
+                            className="group/item block rounded-xl px-3 py-2 transition-colors hover:bg-[#F2F8FF]"
+                            onClick={closeDesktopMenus}
+                          >
+                            <span className="flex items-center gap-1.5 text-[13px] font-semibold text-[#293C7D]">
+                              {item.name}
+                              <span
+                                aria-hidden="true"
+                                className="translate-x-0 text-[#FFC300] opacity-0 transition-all duration-200 group-hover/item:translate-x-1 group-hover/item:opacity-100"
+                              >
+                                →
+                              </span>
                             </span>
-                          </span>
-                          <span className="mt-0.5 block text-[11.5px] leading-snug text-[#6B7280]">
-                            {item.description}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+                            <span className="mt-0.5 block text-[11.5px] leading-snug text-[#6B7280]">
+                              {item.description}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
 
-              <div className="flex flex-col justify-between bg-gradient-to-br from-[#293C7D] to-[#1E2D63] p-5 text-white">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFC300]">
-                    Start here
-                  </p>
-                  <p className="mt-2 text-[15px] font-bold leading-snug text-white">
-                    Not sure which service fits you?
-                  </p>
-                  <p className="mt-2 text-[12px] leading-relaxed text-white/75">
-                    Begin with a portfolio review. We assess what you hold today and recommend the
-                    right path, research-first and product-neutral.
-                  </p>
+                <div className="flex flex-col justify-between bg-gradient-to-br from-[#293C7D] to-[#1E2D63] p-5 text-white">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFC300]">
+                      Start here
+                    </p>
+                    <p className="mt-2 text-[15px] font-bold leading-snug text-white">
+                      Not sure which service fits you?
+                    </p>
+                    <p className="mt-2 text-[12px] leading-relaxed text-white/75">
+                      Begin with a portfolio review. We assess what you hold today and recommend the
+                      right path, research-first and product-neutral.
+                    </p>
+                  </div>
+                  <DropdownCtaButton href="/book-portfolio-review" onClick={closeDesktopMenus}>
+                    Book Portfolio Review
+                  </DropdownCtaButton>
                 </div>
-                <DropdownCtaButton href="/book-portfolio-review" onClick={closeDesktopMenus}>
-                  Book Portfolio Review
-                </DropdownCtaButton>
               </div>
             </div>
           </div>
-        </div>
+        ) : null}
       </div>
 
       {isMenuOpen && (

@@ -1,5 +1,4 @@
 import React from "react";
-import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { getPostList, getCategoriesPostList, getCategoryDetails } from "@/lib/posts";
 import BlogListing from "@/components/blogs/blogListing";
@@ -55,10 +54,7 @@ export default async function BlogsList({params}) {
 
     return (
         <div>
-
-            <Header />
-
-            <div className="py-12">
+            <div className="pt-28 md:pt-32 py-12">
                 <BlogListing 
                 posts={posts}
                 categoriesList={categoriesList.categories.nodes}

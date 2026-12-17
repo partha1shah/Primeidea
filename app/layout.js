@@ -3,6 +3,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./globals.css";
 import Script from "next/script";
+import Header from "@/components/header";
 import StickyMobileCta from "@/components/StickyMobileCta";
 import AnalyticsScripts, { GtmNoscript } from "@/components/AnalyticsScripts";
 import { FOUNDER_IMAGE_ALT, ogImages } from "@/data/geoEntity";
@@ -127,6 +128,8 @@ export default function RootLayout({ children }) {
       <body suppressHydrationWarning>
         <GtmNoscript />
         <AnalyticsScripts />
+        {/* Header outside <main> so nav/mega-menu text is not treated as page body */}
+        <Header />
         <main>{children}</main>
         <StickyMobileCta />
          <Script

@@ -1,7 +1,6 @@
 'use client';
 import Image from "next/image";
 import Link from "next/link";
-import Header from "./header";
 import FadeUpAnimation from "@/animations/FadeUpAnimation";
 import FadeUpOneByOneAnimation from "@/animations/FadeUpOneByOneAnimation";
 import FadeUpAnimationDelay from "@/animations/FadeUpAnimationDelay";
@@ -194,7 +193,6 @@ const BannerSection = (props) => {
             )}
           </div>
         </div>
-        <Header />
         {hasSubSection && (
         <div className="bg-[#293C7D] py-10 relative w-full overflow-y-auto">
         {/* <div className="bg-[#293C7D]/95 py-10 absolute bottom-0 w-full"></div> */}

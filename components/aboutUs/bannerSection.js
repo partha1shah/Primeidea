@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import Header from "../header";
 import FadeUpOneByOneAnimation from "@/animations/FadeUpOneByOneAnimation";
 import FadeUpOneByOneLeftAnimation from "@/animations/FadeUpOneByOneLeftAnimation";
 
@@ -130,7 +129,6 @@ const BannerSection = () => {
             </div>
           </div>
         </div>
-        <Header />
       </div>
     </section>
   );
