@@ -57,12 +57,12 @@ const BannerSection = () => {
               </div>
             </FadeUpOneByOneAnimation>
             <div className="hidden md:flex flex-col items-center">
-              <p className="text-center text-white text-lg xl:text-xl font-medium">
+              <div className="text-center text-white text-lg xl:text-xl font-medium">
                 <FadeUpOneByOneAnimation>
                   FOLLOW
                   <br /> US
                 </FadeUpOneByOneAnimation>
-              </p>
+              </div>
               <FadeUpOneByOneAnimation className="w-[1px] h-[20px] xl:h-[30px] my-2 bg-white inline-block" />
               <ul className="flex flex-col items-center">
                 <li className="m-2">
