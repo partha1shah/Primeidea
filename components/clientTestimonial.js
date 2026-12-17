@@ -23,6 +23,8 @@ const ClientTestimonial = () => {
     },
     speed: 500,
     autoplay: true,
+    // infinite clones duplicate every quote in the HTML for bots/screen readers
+    infinite: false,
     slidesToShow: 3,
     slidesToScroll: 1,
     pauseOnHover: false,
@@ -33,6 +35,7 @@ const ClientTestimonial = () => {
         settings: {
           slidesToShow: 2,
           slidesToScroll: 1,
+          infinite: false,
         },
       },
       {
@@ -40,6 +43,7 @@ const ClientTestimonial = () => {
         settings: {
           slidesToShow: 2,
           slidesToScroll: 1,
+          infinite: false,
         },
       },
       {
@@ -47,6 +51,7 @@ const ClientTestimonial = () => {
         settings: {
           slidesToShow: 1,
           slidesToScroll: 1,
+          infinite: false,
         },
       },
     ],
@@ -59,6 +64,27 @@ const ClientTestimonial = () => {
       updateActiveSlides(0, slidesToShow);
     }
   }, [updateActiveSlides]);
+
+  // Belt-and-suspenders: if any slick clones appear, hide them from a11y/bots
+  useEffect(() => {
+    const list =
+      sliderRef.current?.innerSlider?.list ||
+      sliderRef.current?.list ||
+      null;
+    if (!list || typeof list.querySelectorAll !== "function") return undefined;
+
+    const hideClones = () => {
+      list.querySelectorAll(".slick-cloned").forEach((node) => {
+        node.setAttribute("aria-hidden", "true");
+        node.setAttribute("inert", "");
+      });
+    };
+
+    hideClones();
+    const observer = new MutationObserver(hideClones);
+    observer.observe(list, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [nav1]);
 
   const sliderItem = [
     {
@@ -144,10 +170,7 @@ const ClientTestimonial = () => {
               >
                 {sliderItem.map((item, index) => {
                   return (
-                    <div
-                      key={index}
-                      // className={currentSlide === index ? "active" : null}
-                    >
+                    <div key={item.title}>
                       <div
                         className={`px-[10px] sm:px-[30px] ${
                           activeSlides.includes(index) ? "sm:border-r " : ""
@@ -157,7 +180,8 @@ const ClientTestimonial = () => {
                           src={item.imageUrl}
                           width={61}
                           height={43}
-                          alt="" aria-hidden="true"
+                          alt=""
+                          aria-hidden="true"
                           className="mb-6"
                         />
                         <p className="mb-10 text-lg">{item.description}</p>
