@@ -1,0 +1,42 @@
+# Monitors crawl-critical URLs so timeouts / 5xx on robots.txt don't go unnoticed.
+# Pair with UptimeRobot (or similar) for SMS/email if you want off-GitHub alerts.
+
+name: Crawl endpoint uptime
+
+on:
+  schedule:
+    # Every 30 minutes
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/check-crawl-endpoints.mjs"
+      - ".github/workflows/crawl-uptime.yml"
+      - "app/robots.js"
+      - "app/sitemap.js"
+
+jobs:
+  check:
+    name: Check robots / sitemap / home
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Probe www
+        env:
+          BASE_URL: https://www.primeidea.in
+          CHECK_TIMEOUT_MS: "15000"
+        run: node scripts/check-crawl-endpoints.mjs
+
+      - name: Probe apex (non-www)
+        env:
+          BASE_URL: https://primeidea.in
+          CHECK_TIMEOUT_MS: "15000"
+        run: node scripts/check-crawl-endpoints.mjs

@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "audit:links": "node scripts/audit-internal-links.mjs"
+    "audit:links": "node scripts/audit-internal-links.mjs",
+    "check:crawl": "node scripts/check-crawl-endpoints.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",
