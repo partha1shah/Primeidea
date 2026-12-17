@@ -14,6 +14,7 @@ import {
   HomeModernIcon,
   FireIcon,
 } from "@heroicons/react/24/outline";
+import { getToolPath } from "@/lib/wealthTools/toolRoutes";
 
 const tools = [
   {
@@ -127,7 +128,7 @@ const WealthToolsSection = () => {
           {tools.map(({ id, title, description, Icon }) => (
             <li key={id} className="sm:col-span-1 lg:col-span-1">
               <Link
-                href={`/wealth-tools?tool=${id}`}
+                href={getToolPath(id)}
                 className="group block h-full rounded-[20px] border border-[#D6E4EE] bg-[#F6FDFF] p-5 transition-colors duration-300 hover:border-[#293C7D] hover:bg-white"
               >
                 <div className="w-11 h-11 mb-4 rounded-xl bg-white border border-[#D6E4EE] flex items-center justify-center group-hover:bg-[#293C7D] group-hover:border-[#293C7D] transition-colors duration-300">

@@ -97,7 +97,7 @@ const resourceCategories = [
     title: "SIP Calculator",
     description:
       "Estimate the future value of monthly SIPs over your chosen tenure — illustrative only, not a return promise.",
-    href: "/wealth-tools?tool=sip",
+    href: "/wealth-tools/sip-calculator",
     cta: "Open SIP Calculator",
     Icon: CalculatorIcon,
     status: "live",
@@ -306,7 +306,7 @@ const relatedPages = [
   {
     step: "03",
     title: "Wealth Tools",
-    href: "/wealth-tools?tool=sip",
+    href: "/wealth-tools/sip-calculator",
     description: "SIP Calculator plus corpus, SWP, and other planning tools with clear assumptions.",
     cta: "Open SIP Calculator",
     Icon: CalculatorIcon,

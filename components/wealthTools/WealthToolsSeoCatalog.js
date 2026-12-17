@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WEALTH_TOOL_SEO } from "@/lib/wealthTools/toolSeoContent";
+import { getToolPath } from "@/lib/wealthTools/toolRoutes";
 
 /**
  * Server-rendered tool guides so crawlers and AI bots see real explanation
@@ -127,7 +128,7 @@ export default function WealthToolsSeoCatalog() {
 
               <p className="mt-6 mb-0">
                 <Link
-                  href={`/wealth-tools?tool=${tool.id}`}
+                  href={getToolPath(tool.id)}
                   className="inline-flex text-sm font-semibold text-[#293C7D] underline-offset-2 hover:underline"
                 >
                   Open interactive {tool.title}

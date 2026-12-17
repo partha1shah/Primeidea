@@ -10,6 +10,7 @@ import ScopePageJsonLd, {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
 } from "@/components/scope/ScopePageJsonLd";
+import ScopeRelatedToolsLink from "@/components/scope/ScopeRelatedToolsLink";
 import ScopeSuccessionCrossLink from "@/components/scope/ScopeSuccessionCrossLink";
 import {
   CheckBadgeIcon,
@@ -146,6 +147,12 @@ export default function RetirementPlanningPage() {
       <RetirementPlanningContent />
 
       <RetirementPlanningForm />
+
+      <ScopeRelatedToolsLink
+        title="Retirement and FIRE calculators"
+        description="Estimate corpus needs and financial-independence targets, then continue with a research-led portfolio review."
+        toolIds={["retirement", "fire"]}
+      />
 
       <ScopeSuccessionCrossLink context="retirement planning" />
 

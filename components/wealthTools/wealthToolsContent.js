@@ -42,7 +42,6 @@ import {
   formatInr,
   formatPercent,
 } from "@/lib/wealthTools/calculations";
-
 export const WEALTH_TOOLS = [
   {
     id: "sip",
@@ -867,7 +866,7 @@ function EmiVsInvestCalculator() {
   );
 }
 
-const CALCULATOR_MAP = {
+export const CALCULATOR_MAP = {
   sip: SipCalculator,
   lumpsum: LumpsumCalculator,
   retirement: RetirementCalculator,
@@ -925,10 +924,11 @@ function scrollToWealthSection(sectionId) {
   window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
 }
 
-function buildWealthToolsHref({ section, toolId }) {
+function buildWealthToolsHref({ section }) {
+  // Hub keeps tool choice in local state. Canonical share URLs are /wealth-tools/[slug]
+  // (old ?tool= links 301 there via middleware).
   if (section === "calculators") {
-    const id = isKnownToolId(toolId) ? toolId : "sip";
-    return `/wealth-tools?tool=${id}`;
+    return "/wealth-tools?tab=calculators";
   }
   return "/wealth-tools";
 }
@@ -947,7 +947,7 @@ export default function WealthToolsContent() {
 
     // Clear leftover / broken hashes (e.g. #sip#retirement) to a clean query URL
     if (typeof window !== "undefined" && window.location.hash) {
-      const cleanHref = buildWealthToolsHref({ section, toolId });
+      const cleanHref = buildWealthToolsHref({ section });
       router.replace(cleanHref, { scroll: false });
       return;
     }
@@ -978,7 +978,7 @@ export default function WealthToolsContent() {
     setActiveSection("calculators");
     setActiveId(id);
     setIsMobilePickerOpen(false);
-    router.replace(buildWealthToolsHref({ section: "calculators", toolId: id }), {
+    router.replace(buildWealthToolsHref({ section: "calculators" }), {
       scroll: false,
     });
     scrollToWealthSection("wealth-calculators");

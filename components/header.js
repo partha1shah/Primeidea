@@ -70,57 +70,57 @@ const wealthToolLinks = [
   {
     name: "SIP Calculator",
     description: "Future value of monthly SIPs",
-    href: "/wealth-tools?tool=sip",
+    href: "/wealth-tools/sip-calculator",
   },
   {
     name: "Lumpsum Future Value",
     description: "Growth of a one-time investment",
-    href: "/wealth-tools?tool=lumpsum",
+    href: "/wealth-tools/lumpsum-calculator",
   },
   {
     name: "Retirement Corpus",
     description: "Corpus needed for retirement spend",
-    href: "/wealth-tools?tool=retirement",
+    href: "/wealth-tools/retirement-corpus-calculator",
   },
   {
     name: "FIRE Calculator",
     description: "Financial independence and early retirement",
-    href: "/wealth-tools?tool=fire",
+    href: "/wealth-tools/fire-calculator",
   },
   {
     name: "Child Education",
     description: "Inflation-aware education goal",
-    href: "/wealth-tools?tool=education",
+    href: "/wealth-tools/child-education-calculator",
   },
   {
     name: "Insurance Need",
     description: "Directional life-cover estimate",
-    href: "/wealth-tools?tool=insurance",
+    href: "/wealth-tools/insurance-need-calculator",
   },
   {
     name: "Asset Allocation Checker",
     description: "Risk-aligned mix starting point",
-    href: "/wealth-tools?tool=allocation",
+    href: "/wealth-tools/asset-allocation-checker",
   },
   {
     name: "Emergency Fund",
     description: "Cash buffer from monthly spend",
-    href: "/wealth-tools?tool=emergency",
+    href: "/wealth-tools/emergency-fund-calculator",
   },
   {
     name: "SWP Calculator",
     description: "Systematic withdrawal sustainability",
-    href: "/wealth-tools?tool=swp",
+    href: "/wealth-tools/swp-calculator",
   },
   {
     name: "CAGR & XIRR",
     description: "Return consistency across periods",
-    href: "/wealth-tools?tool=cagr-xirr",
+    href: "/wealth-tools/cagr-xirr-calculator",
   },
   {
     name: "EMI vs Investment",
     description: "Debt repayment vs investing trade-off",
-    href: "/wealth-tools?tool=emi-vs-invest",
+    href: "/wealth-tools/emi-vs-investment",
   },
 ];
 
@@ -454,6 +454,8 @@ export default function Header() {
   const wealthToolsActive =
     isWealthToolsOpen ||
     pathname === "/wealth-tools" ||
+    pathname?.startsWith("/wealth-tools/") ||
+    isGroupActive(wealthToolLinks) ||
     isGroupActive(wealthPlanningLinks);
 
   const closeDesktopMenus = () => {

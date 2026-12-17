@@ -10,6 +10,7 @@ import ScopePageJsonLd, {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
 } from "@/components/scope/ScopePageJsonLd";
+import ScopeRelatedToolsLink from "@/components/scope/ScopeRelatedToolsLink";
 import ScopeSuccessionCrossLink from "@/components/scope/ScopeSuccessionCrossLink";
 import {
   CheckBadgeIcon,
@@ -146,6 +147,12 @@ export default function InsurancePlanningPage() {
       <InsurancePlanningContent />
 
       <InsuranceReviewForm />
+
+      <ScopeRelatedToolsLink
+        title="Insurance need calculator"
+        description="Get a directional life-cover estimate before an insurance planning review."
+        toolIds={["insurance"]}
+      />
 
       <ScopeSuccessionCrossLink context="insurance and nomination planning" />
 

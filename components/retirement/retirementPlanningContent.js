@@ -68,6 +68,16 @@ const whoItsFor = [
 
 const relatedPages = [
   {
+    title: "Retirement Corpus Calculator",
+    href: "/wealth-tools/retirement-corpus-calculator",
+    description: "Estimate a working corpus target and planning gap.",
+  },
+  {
+    title: "FIRE Calculator",
+    href: "/wealth-tools/fire-calculator",
+    description: "Explore financial independence and early-retirement targets.",
+  },
+  {
     title: "Portfolio Review",
     href: "/portfolio-review",
     description: "Upload holdings or book an office or video review.",
@@ -76,16 +86,6 @@ const relatedPages = [
     title: "Insurance Planning",
     href: "/insurance-planning",
     description: "Term and health cover review linked to family cash-flow risk.",
-  },
-  {
-    title: "Legacy & Succession",
-    href: "/legacy-succession-estate-planning-india",
-    description: "Partner-enabled wills and estate coordination. No partner name or pricing.",
-  },
-  {
-    title: "Research Process",
-    href: "/research-process",
-    description: "The five-step method behind research-led planning support.",
   },
 ];
 

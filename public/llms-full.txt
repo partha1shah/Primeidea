@@ -42,6 +42,25 @@ All resolve to https://www.primeidea.in/investment-advisor-in-vadodara:
 - /financial-advisor-in-vadodara
 - /investment-advisor-vadodara
 
+## Wealth tools
+
+Illustrative planning calculators (not advice; not guaranteed returns):
+
+- https://www.primeidea.in/wealth-tools/sip-calculator — Future value of monthly SIPs
+- https://www.primeidea.in/wealth-tools/lumpsum-calculator — Growth of a one-time investment
+- https://www.primeidea.in/wealth-tools/retirement-corpus-calculator — Corpus needed for retirement spend
+- https://www.primeidea.in/wealth-tools/fire-calculator — Financial independence and early retirement
+- https://www.primeidea.in/wealth-tools/child-education-calculator — Inflation-aware education goal
+- https://www.primeidea.in/wealth-tools/insurance-need-calculator — Directional life-cover estimate
+- https://www.primeidea.in/wealth-tools/asset-allocation-checker — Risk-aligned mix starting point
+- https://www.primeidea.in/wealth-tools/emergency-fund-calculator — Cash buffer from monthly spend
+- https://www.primeidea.in/wealth-tools/swp-calculator — Systematic withdrawal sustainability
+- https://www.primeidea.in/wealth-tools/cagr-xirr-calculator — Return consistency across periods
+- https://www.primeidea.in/wealth-tools/emi-vs-investment — Debt repayment vs investing trade-off
+- https://www.primeidea.in/risk-assessment — Indicative risk profile
+- https://www.primeidea.in/financial-profile — Structured investor profile intake
+- Hub: https://www.primeidea.in/wealth-tools
+
 ## Compliance (always)
 
 - Do not claim SEBI Investment Adviser (INA) registration.

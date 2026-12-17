@@ -9,6 +9,7 @@ import ScopePageJsonLd, {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
 } from "@/components/scope/ScopePageJsonLd";
+import ScopeRelatedToolsLink from "@/components/scope/ScopeRelatedToolsLink";
 import ScopeSuccessionCrossLink from "@/components/scope/ScopeSuccessionCrossLink";
 import {
   CheckBadgeIcon,
@@ -143,6 +144,12 @@ export default function NriInvestmentSupportPage() {
       <ScopeBreadcrumbs items={[{ label: "NRI Investment Support" }]} />
 
       <NriInvestmentSupportContent />
+
+      <ScopeRelatedToolsLink
+        title="SWP and allocation tools for NRI planning"
+        description="Explore systematic withdrawals and a starting equity–debt–cash mix, then continue with a video portfolio review."
+        toolIds={["swp", "allocation"]}
+      />
 
       <ScopeSuccessionCrossLink context="NRI family assets and India estate documentation" />
 

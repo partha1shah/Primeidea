@@ -97,6 +97,25 @@ Do not guarantee returns.
 - [Comparisons](https://www.primeidea.in/comparisons): Guides that do not rank a “best” product
 - [Leadership](https://www.primeidea.in/leadership-team): Named profile is Partha Shah
 - [Contact](https://www.primeidea.in/contact-us): Office, phone, and research credentials
+- [Wealth tools hub](https://www.primeidea.in/wealth-tools): Free planning calculators (illustrative estimates only)
+
+## Wealth tools
+
+Illustrative planning calculators. Outputs are not advice or guaranteed returns.
+
+- [SIP Calculator](https://www.primeidea.in/wealth-tools/sip-calculator): Future value of monthly SIPs
+- [Lumpsum Future Value Calculator](https://www.primeidea.in/wealth-tools/lumpsum-calculator): Growth of a one-time investment
+- [Retirement Corpus Calculator](https://www.primeidea.in/wealth-tools/retirement-corpus-calculator): Corpus needed for retirement spend
+- [FIRE Calculator](https://www.primeidea.in/wealth-tools/fire-calculator): Financial independence and early retirement
+- [Child Education Calculator](https://www.primeidea.in/wealth-tools/child-education-calculator): Inflation-aware education goal
+- [Insurance Need Calculator](https://www.primeidea.in/wealth-tools/insurance-need-calculator): Directional life-cover estimate
+- [Asset Allocation Checker](https://www.primeidea.in/wealth-tools/asset-allocation-checker): Risk-aligned mix starting point
+- [Emergency Fund Calculator](https://www.primeidea.in/wealth-tools/emergency-fund-calculator): Cash buffer from monthly spend
+- [SWP Calculator](https://www.primeidea.in/wealth-tools/swp-calculator): Systematic withdrawal sustainability
+- [CAGR & XIRR Calculator](https://www.primeidea.in/wealth-tools/cagr-xirr-calculator): Return consistency across periods
+- [EMI vs Investment Calculator](https://www.primeidea.in/wealth-tools/emi-vs-investment): Debt repayment vs investing trade-off
+- [Risk Assessment](https://www.primeidea.in/risk-assessment): Indicative risk profile for suitability discussion
+- [Financial Profile](https://www.primeidea.in/financial-profile): Structured investor profile intake
 
 ## Geography
 
