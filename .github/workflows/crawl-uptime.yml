@@ -1,19 +1,37 @@
-# Monitors crawl-critical URLs so timeouts / 5xx on robots.txt don't go unnoticed.
-# Pair with UptimeRobot (or similar) for SMS/email if you want off-GitHub alerts.
+# External monitor for crawl-critical URLs on the live site.
+# Production deploys from feature/new-enhancement.
+# GitHub scheduled runs only start from the default branch (main), so this
+# workflow checks out the live branch before probing primeidea.in.
+# Optional: add repo secret CRAWL_ALERT_WEBHOOK for Slack/Discord/email relays.
+# Pair with UptimeRobot on:
+#   https://www.primeidea.in/robots.txt
+#   https://www.primeidea.in/api/crawl-health
 
 name: Crawl endpoint uptime
 
 on:
   schedule:
-    # Every 30 minutes
-    - cron: "*/30 * * * *"
+    # Every 15 minutes. GitHub runs this from the default branch (main).
+    - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
+    branches:
+      - feature/new-enhancement
     paths:
       - "scripts/check-crawl-endpoints.mjs"
+      - "lib/crawlHealth.mjs"
       - ".github/workflows/crawl-uptime.yml"
       - "app/robots.js"
       - "app/sitemap.js"
+      - "app/api/crawl-health/route.js"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: crawl-endpoint-uptime
+  cancel-in-progress: false
 
 jobs:
   check:
@@ -21,22 +39,101 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout
+      - name: Checkout live branch
         uses: actions/checkout@v4
+        with:
+          ref: feature/new-enhancement
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Probe www
+      - name: Probe crawl endpoints
+        id: probe
         env:
-          BASE_URL: https://www.primeidea.in
           CHECK_TIMEOUT_MS: "15000"
+          CHECK_RETRIES: "1"
+          CRAWL_ALERT_WEBHOOK: ${{ secrets.CRAWL_ALERT_WEBHOOK }}
         run: node scripts/check-crawl-endpoints.mjs
 
-      - name: Probe apex (non-www)
-        env:
-          BASE_URL: https://primeidea.in
-          CHECK_TIMEOUT_MS: "15000"
-        run: node scripts/check-crawl-endpoints.mjs
+      - name: Open or update failure issue
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "[uptime] Crawl endpoints failing";
+            const label = "crawl-uptime";
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = [
+              "robots.txt, sitemap.xml, or the home page failed an uptime check.",
+              "",
+              `Live branch: feature/new-enhancement`,
+              `Run: ${runUrl}`,
+              `Time: ${new Date().toISOString()}`,
+              "",
+              "If a bot cannot read robots.txt, many crawlers skip the site for that visit.",
+            ].join("\n");
+
+            const labels = await github.paginate(github.rest.issues.listLabelsForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              per_page: 100,
+            });
+            if (!labels.some((item) => item.name === label)) {
+              await github.rest.issues.createLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                name: label,
+                color: "B60205",
+                description: "Crawl endpoint uptime failures",
+              });
+            }
+
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              labels: label,
+              per_page: 100,
+            });
+            const existing = issues.find((issue) => issue.title === title);
+            if (!existing) {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: [label],
+              });
+            }
+
+      - name: Close recovered failure issue
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "[uptime] Crawl endpoints failing";
+            const label = "crawl-uptime";
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              labels: label,
+              per_page: 100,
+            });
+            const existing = issues.find((issue) => issue.title === title);
+            if (!existing) return;
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: existing.number,
+              body: `Recovered. Crawl endpoints are readable again.\n\nRun: ${runUrl}`,
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: existing.number,
+              state: "closed",
+            });
